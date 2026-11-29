@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.groomingcentre.app",
+      "sha256_cert_fingerprints": [
+        "23:25:74:BE:B6:8B:34:B0:09:06:70:04:59:EC:CB:B9:A6:BD:C2:A9:BC:A8:69:7D:37:1E:03:44:C6:A1:3E:E2",
+        "93:82:FB:49:38:DA:62:56:2B:0F:88:09:0D:8B:E5:93:50:44:A9:11:1D:13:B5:11:44:32:53:F4:8A:92:A7:FB"
+      ]
+    }
+  }
+]
