@@ -1,0 +1,40 @@
+# Deploys the pub branch to Azure Web App - privatefe
+# Trigger manually via workflow_dispatch only (no auto-deploy on push)
+# To revert: re-run workflow_dispatch on the development branch
+
+name: Deploy pub branch to privatefe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js version
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.x'
+
+      - name: npm install, build, and test
+        run: |
+          $env:CI="false"
+          npm install --legacy-peer-deps
+          npm run build
+
+      - name: Zip Release
+        uses: TheDoctor0/zip-release@0.7.5
+        with:
+          filename: release.zip
+          path: ./build/*
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v2
+        id: deploy-to-webapp
+        with:
+          app-name: 'privatefe'
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
+          package: release.zip
