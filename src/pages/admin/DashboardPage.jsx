@@ -44,18 +44,17 @@ const DashboardPage = () => {
   const toast = useToast();
   const [exporting, setExporting] = useState(false);
 
-  const departmentName = stats.data?.usersByDepartment.map(
+  const departmentName = stats.data?.usersByDepartment?.map(
     (department) => department.name
   );
 
-  const departmentUsers = stats.data?.usersByDepartment.map(
-    (department) => department.users.length
+  const departmentUsers = stats.data?.usersByDepartment?.map(
+    (department) => department.users?.length ?? 0
   );
 
+  const roleName = stats.data?.usersByRoles?.map((role) => role.name);
 
-  const roleName = stats.data?.usersByRoles.map((role) => role.name);
-
-  const roleUsers = stats.data?.usersByRoles.map((role) => role.user.length);
+  const roleUsers = stats.data?.usersByRoles?.map((role) => role.user?.length ?? 0);
 
   // get published courses
   const published = stats.data?.courses?.filter((course) => course.isPublished);
