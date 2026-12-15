@@ -34,14 +34,17 @@ export const userGetDayAppointments = async (date) => {
 
   const {
     data: { data },
-  } = await http.get(path, { params: { date } });
+  } = await http.get(path, { params: { day: date } });
+
+  const events = data.events || [];
+  const lessons = data.lessons || [];
 
   const appointments = [
-    ...data.events.map(appointmentsMapper()),
-    ...data.lessons.map(appointmentsMapper("LESSON")),
+    ...events.map(appointmentsMapper()),
+    ...lessons.map(appointmentsMapper("LESSON")),
   ];
 
-  const appointmentsCount = { events: data.events.length, lessons: data.lessons.length }
+  const appointmentsCount = { events: events.length, lessons: lessons.length }
 
   return { appointments, appointmentsCount };
 };
@@ -59,8 +62,8 @@ export const userGetMonthAppointments = async () => {
   ]);
 
   const appointments = [
-    ...courses.map(appointmentsMapper("COURSE")),
-    ...events.map((e) => ({ ...e, title: e.name })).map(appointmentsMapper()),
+    ...(courses || []).map(appointmentsMapper("COURSE")),
+    ...(events || []).map((e) => ({ ...e, title: e.name })).map(appointmentsMapper()),
   ];
 
   return {
