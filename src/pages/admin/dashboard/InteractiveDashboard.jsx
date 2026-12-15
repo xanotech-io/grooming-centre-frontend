@@ -723,7 +723,7 @@ const InteractiveDashboard = () => {
         {[
           { title: 'Active Dashboard Users', value: systemKPIs?.activeDashboardUsers },
           { title: 'Avg Engagement (sec)', value: systemKPIs?.avgEngagementDurationSeconds != null ? `${systemKPIs.avgEngagementDurationSeconds}s` : null },
-          { title: 'Avg Engagement (ms)', value: systemKPIs?.avgEngagementDurationMs != null ? `${systemKPIs.avgEngagementDurationMs}ms` : null },
+          { title: 'Avg Engagement (min)', value: systemKPIs?.avgEngagementDurationMs != null ? `${systemKPIs.avgEngagementDurationMs}min` : null },
         ].map((k) => <KPICard key={k.title} {...k} loading={kpiLoading} />)}
       </SimpleGrid>
 
